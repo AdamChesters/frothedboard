@@ -13,7 +13,7 @@ public class SupportContentTests
         using var stream = typeof(SupportContent).Assembly.GetManifestResourceStream("adamch-support.manifest.json")!;
         using var manifest = JsonDocument.Parse(stream);
         Assert.Equal("adamch-support", manifest.RootElement.GetProperty("component").GetString());
-        Assert.Equal("2.0.0", manifest.RootElement.GetProperty("version").GetString());
+        Assert.Equal("2.0.2", manifest.RootElement.GetProperty("version").GetString());
         Assert.Equal(2, manifest.RootElement.GetProperty("schemaVersion").GetInt32());
         Assert.Equal(2, SupportContent.Root.GetProperty("schemaVersion").GetInt32());
     }
@@ -31,11 +31,13 @@ public class SupportContentTests
     }
 
     [Fact]
-    public void ThreeSupportPlatforms()
+    public void TwoSupportPlatforms()
     {
         var platforms = SupportContent.Root.GetProperty("platforms").EnumerateArray().ToArray();
-        Assert.Equal(new[] { "GitHub Sponsors", "Buy Me a Coffee", "Support with PayPal" }, platforms.Select(p => p.GetProperty("label").GetString()));
-        Assert.All(platforms, p => Assert.StartsWith("https://", p.GetProperty("url").GetString()));
+        Assert.Equal(new[] { "GitHub Sponsors", "Buy Me a Coffee" }, platforms.Select(p => p.GetProperty("label").GetString()));
+        Assert.Equal(new[] { "https://github.com/sponsors/AdamChesters", "https://buymeacoffee.com/adamch" }, platforms.Select(p => p.GetProperty("url").GetString()));
+        Assert.DoesNotContain("paypal", SupportContent.Root.GetRawText(), StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(typeof(SupportContent).Assembly.GetManifestResourceNames(), name => name.Contains("paypal", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -43,6 +45,7 @@ public class SupportContentTests
     {
         var socials = SupportContent.Root.GetProperty("socials").EnumerateArray().ToArray();
         Assert.Equal(new[] { "discord", "reddit", "github", "linkedin", "website" }, socials.Select(s => s.GetProperty("id").GetString()));
+        Assert.Equal("https://discord.gg/m8VUNWU3PP", socials[0].GetProperty("url").GetString());
         foreach (var social in socials)
         {
             Assert.StartsWith("https://", social.GetProperty("url").GetString());

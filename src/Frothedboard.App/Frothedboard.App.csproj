@@ -11,7 +11,7 @@
     <AssemblyName>frothedboard</AssemblyName>
     <RootNamespace>Frothedboard.App</RootNamespace>
     <ApplicationIcon>frothedboard.ico</ApplicationIcon>
-    <Version>0.2.3</Version>
+    <Version>0.2.4</Version>
     <!-- Release builds ship no PDB, so no build-machine path ends up in the exe. -->
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
   </PropertyGroup>

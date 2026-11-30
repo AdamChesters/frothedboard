@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4
+
+- New Discord invite link in the Feedback / Support window; the old invite had expired.
+- PayPal removed from the Support section, which now offers GitHub Sponsors and Buy Me a Coffee.
+- Bundled .NET runtime updated to 8.0.34 with the latest security fixes.
+
 ## 0.2.3
 
 - The tray entry and window are now called Feedback / Support.
